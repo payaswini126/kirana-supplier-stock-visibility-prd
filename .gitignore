@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+analysis/*.db
+.vercel/
+node_modules/
+.DS_Store
+lh*.json
+.local/

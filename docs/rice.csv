@@ -1,0 +1,11 @@
+id,feature,reach_stores_per_qtr,impact,confidence,effort_person_months,moscow,phase
+F1,Live stock search across my distributors (traffic light + freshness stamp),2000,3,0.8,3,Must,MVP
+F2,Distributor stock sync: DMS connector + Tally export every 15 min,2000,3,0.7,4,Must,MVP
+F3,Back-in-stock alert on WhatsApp,1500,2,0.8,1,Must,MVP
+F4,Order with promised ETA + partial-fill warning,1800,2,0.7,2,Must,MVP
+F5,Scheme and offer visibility per SKU,1500,0.5,0.7,1,Should,Scale
+F6,Alternate supplier / substitute SKU suggestion,1200,1,0.6,2,Should,Scale
+F7,Distributor missed-demand dashboard,2000,1,0.5,3,Should,Scale
+F8,Kannada and Hindi voice search,900,1,0.5,2,Could,Scale
+F9,Missed-call / SMS stock check for feature phones,400,1,0.5,1.5,Could,Later
+F10,Credit line at checkout,600,2,0.3,5,Won't (this year),Later
