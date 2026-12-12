@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- seo:start -->
+<title>StockSeen: Live Supplier Stock for Kirana Shops · PM PRD</title>
+<meta name="description" content="PM case study by Payaswini N: PRD, user research, personas, JTBD, RICE, North Star SQL, roadmap and a clickable prototype for live distributor stock." />
+<link rel="canonical" href="https://kirana-supplier-stock-visibility-prd.vercel.app/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Payaswini N" />
+<meta name="theme-color" content="#F6F5F1" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="StockSeen" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="StockSeen: Live Supplier Stock for Kirana Shops · PM PRD" />
+<meta property="og:description" content="PM case study by Payaswini N: PRD, user research, personas, JTBD, RICE, North Star SQL, roadmap and a clickable prototype for live distributor stock." />
+<meta property="og:url" content="https://kirana-supplier-stock-visibility-prd.vercel.app/" />
+<meta property="og:image" content="https://kirana-supplier-stock-visibility-prd.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StockSeen: see the supplier's shelf before you order, a PM case study" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="StockSeen: Live Supplier Stock for Kirana Shops · PM PRD" />
+<meta name="twitter:description" content="PM case study by Payaswini N: PRD, user research, personas, JTBD, RICE, North Star SQL, roadmap and a clickable prototype for live distributor stock." />
+<meta name="twitter:image" content="https://kirana-supplier-stock-visibility-prd.vercel.app/og-image.png" />
+<meta name="twitter:image:alt" content="StockSeen: see the supplier's shelf before you order, a PM case study" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://kirana-supplier-stock-visibility-prd.vercel.app/#website","name":"StockSeen","url":"https://kirana-supplier-stock-visibility-prd.vercel.app/","inLanguage":"en",
+  "author":{"@type":"Person","name":"Payaswini N","url":"https://payaswini-portfolio-seven.vercel.app/","sameAs":["https://github.com/payaswini126"]}},
+ {"@type":"CreativeWork","name":"StockSeen PRD: live distributor stock for kirana shops","url":"https://kirana-supplier-stock-visibility-prd.vercel.app/","genre":"Product Manager case study",
+  "description":"Product requirements document with user research, personas, jobs to be done, RICE and MoSCoW prioritisation, North Star metric SQL, roadmap and a clickable prototype.",
+  "keywords":"product manager, PRD, kirana, FMCG distribution, stock visibility, RICE, North Star metric, JTBD, prototype",
+  "image":"https://kirana-supplier-stock-visibility-prd.vercel.app/og-image.png","inLanguage":"en","dateCreated":"2026-12-12","sameAs":["https://github.com/payaswini126/kirana-supplier-stock-visibility-prd"],
+  "author":{"@type":"Person","name":"Payaswini N","url":"https://payaswini-portfolio-seven.vercel.app/","sameAs":["https://github.com/payaswini126"]}}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <a class="brand" href="/" aria-label="StockSeen home"><span class="brand-dot" aria-hidden="true"></span>StockSeen</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problem</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#personas">Personas</a></li>
+    <li><a href="#prioritise">Prioritise</a></li>
+    <li><a href="#metrics">Metrics</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#prototype">Prototype</a></li>
+  </ul>
+  <a class="nav-cta" href="/prd/">Read the PRD</a>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="shelf" aria-hidden="true"></canvas>
+  <div class="hud tl"><b>PRD No.012</b> · 2026 Edition<br>Product Manager case study<br>12.9352° N, 77.6245° E · Koramangala</div>
+  <div class="hud tr"><b>Directions</b><br>1. Move to shine the stock torch<br>2. Drag to toss a carton<br>3. Scroll to sync the shelf</div>
+  <div class="hud bl" id="hud-sync">SYNC <b>0%</b> · 0 of 6 distributors live</div>
+  <div class="hud br">Source: Razorpay Fix My Itch<br>Failure lessons: Loot Drop</div>
+  <span class="sticker s1" aria-hidden="true">Fix My Itch pick 🧾</span>
+  <span class="sticker s2" aria-hidden="true">1.4 crore kiranas 🏪</span>
+  <span class="sticker s3" aria-hidden="true">North Star + SQL 📈</span>
+  <span class="sticker s4" aria-hidden="true">Clickable prototype 📱</span>
+  <div class="hero-copy">
+    <span class="tag">● Product Manager · PRD + prototype</span>
+    <h1 id="hero-title">See the supplier's shelf <span class="serif">before</span> you <span class="hl">order.</span></h1>
+    <p class="lede">StockSeen gives a kirana owner one search across all his distributors: who has it, how fresh that number is, and when it will arrive. A full PRD by Payaswini N, from research to North Star SQL to a clickable prototype.</p>
+    <div class="btns">
+      <a class="btn magnetic" href="#prototype">Try the prototype →</a>
+      <a class="btn alt magnetic" href="/prd/">Read the full PRD</a>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i>Scroll to continue</div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>~91% of India's grocery sold in kiranas</span><span>Orders by phone, WhatsApp, notebooks</span><span>Stock data 7-21 days late</span><span>30.2% of kirana shoppers hit frequent stock-outs</span><span>$1.2T lost to out-of-stocks worldwide</span><span>North Star: confirmed-fill lines</span>
+  <span>~91% of India's grocery sold in kiranas</span><span>Orders by phone, WhatsApp, notebooks</span><span>Stock data 7-21 days late</span><span>30.2% of kirana shoppers hit frequent stock-outs</span><span>$1.2T lost to out-of-stocks worldwide</span><span>North Star: confirmed-fill lines</span>
+</div></div>
+
+<main id="main">
+<section id="problem">
+  <div class="wrap">
+    <span class="kicker mono reveal">01 · The itch</span>
+    <h2 class="wipe">Ordering blind, every single morning.</h2>
+    <p class="sub reveal">A kirana owner buys from 3 to 8 distributors. Their stock sits in Tally and DMS software, but it never reaches his phone before he orders. He finds out a line is short when the delivery boy arrives, and by then the customer has gone.</p>
+    <div class="itch">
+      <div class="quote-card reveal tilt">
+        <blockquote>"Why can't shops see real-time supplier stock levels?"</blockquote>
+        <cite class="mono">Razorpay · <a href="https://razorpay.com/m/fix-my-itch/" rel="noopener">Fix My Itch</a>, India's list of problems worth solving</cite>
+      </div>
+      <div class="problem-list reveal">
+        <h3>Problem statement</h3>
+        <p>Kirana owners cannot see their suppliers' real-time stock, so they order blind. Orders arrive short, shelves go empty, and customers walk to a competitor or a quick-commerce app.</p>
+        <ol>
+          <li><strong>Many channels, no single answer:</strong> sales-rep visits, phone, WhatsApp, several brand apps and handwritten notes (ONDC).</li>
+          <li><strong>The data exists:</strong> distributor billing and stock are largely online already. It just isn't shown to the retailer.</li>
+          <li><strong>The cost is real:</strong> stock-outs are a top retailer pain, and kirana shoppers face them far more often than modern-trade shoppers do.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evidence" style="padding-top:20px">
+  <div class="wrap">
+    <span class="kicker mono reveal">02 · Real public evidence</span>
+    <h2 class="wipe">The numbers behind the itch.</h2>
+    <p class="sub reveal">Every figure here comes from a public source, linked on the card. Nothing on this board is synthetic.</p>
+    <div class="bento">
+      <article class="card c-lime span2 reveal tilt"><div class="big"><span class="count" data-to="91">91</span>%</div><p>of India's grocery retail goes through kirana stores (CY2025), still ~86% by CY2030.</p><a class="src" href="https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/" rel="noopener">Redseer · Jan 2026</a></article>
+      <article class="card c-mint reveal tilt"><div class="big"><span class="count" data-to="1.4" data-dec="1">1.4</span> Cr</div><p>kirana stores; ₹19 lakh crore FMCG GMV through general trade.</p><a class="src" href="https://ondc.org/pages/digidukaan.html" rel="noopener">ONDC DigiDukaan</a></article>
+      <article class="card c-turmeric reveal tilt"><div class="big">7-21<small style="font-size:.4em"> days</small></div><p>delay on retailer-level stock data, which is only 40-60% accurate (industry blog).</p><a class="src" href="https://shelflifepro.in/blog/secondary-sales-tracking-retailer-stock-visibility/" rel="noopener">ShelfLifePro · Nov 2025</a></article>
+      <article class="card c-coral reveal tilt"><div class="big"><span class="count" data-to="30.2" data-dec="1">30.2</span>%</div><p>of kirana shoppers face frequent stock-outs vs 11.8% in modern trade and 4.3% online (Chennai, 2025-26).</p><a class="src" href="https://doi.org/10.55041/ijcope.v2i5.878" rel="noopener">IJCOPE · May 2026</a></article>
+      <article class="card c-ink span2 reveal tilt"><div class="big">"Pen, paper and memory"</div><p>is how ONDC's CEO describes kirana procurement. DigiDukaan has 21,000+ retailers with 73-78% monthly repeat ordering in Hyderabad, and 40% of surveyed retailers hold less inventory.</p><a class="src" href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330634&amp;lang=1&amp;reg=3" rel="noopener">PIB · 30 Oct 2026</a></article>
+      <article class="card c-lilac reveal tilt"><div class="big"><span class="count" data-to="9000">9,000</span>+</div><p>retailers surveyed by Kirana Club: out-of-stock issues are "a major pain point… leading to lost sales".</p><a class="src" href="https://insider.kirana.club/p/retailers-verdict-on-servicing" rel="noopener">Kirana Club · 2024</a></article>
+      <article class="card c-sky reveal tilt"><div class="big">$<span class="count" data-to="1.2" data-dec="1">1.2</span>T</div><p>a year lost to out-of-stocks worldwide; empty shelves alone cost $690.9B.</p><a class="src" href="https://www.ihlservices.com/product/fixing-inventory-distortion-whos-winning-whos-failing-whats-working/" rel="noopener">IHL Group · 2025</a></article>
+      <article class="card c-pink span2 reveal tilt"><div class="big">1,000-1,500 bps</div><p>was the early fulfilment gap between HUL Shikhar app orders and traditional orders, until distributors got incentives and route tools. Proof that visibility works only when distributors act on it.</p><a class="src" href="https://www.hul.co.in/files/e016ebed-2e71-4620-bc36-94173b462890/how-hul-scaled-the-shikhar-app-in-2022.pdf" rel="noopener">HUL / ETBrandEquity</a></article>
+      <article class="card c-mint span2 reveal tilt"><div class="big">3.8 / 5</div><p>"Stock availability across SKUs" was among the lowest-rated service attributes at a Nestlé distributor in Nipani, Karnataka (50 outlets).</p><a class="src" href="https://doi.org/10.55041/ijcope.v2i11.079" rel="noopener">IJCOPE · Nov 2026</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <span class="kicker mono reveal">03 · User research</span>
+    <h2 class="wipe">What retailers told us <span class="serif">(and what we assumed)</span>.</h2>
+    <p class="sub reveal">Desk research is real and cited. The interviews and survey are clearly labelled SYNTHETIC: fictional composites that show the research method.</p>
+    <div class="split">
+      <div class="panel reveal" id="survey-panel">
+        <h3>Top procurement pain <span class="synthetic">SYNTHETIC · n=120</span></h3>
+        <p style="margin:0;font-size:15px">Intercept survey across 10 Bengaluru localities.</p>
+        <ul class="pillbars" id="survey-bars"></ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Interview snippets <span class="synthetic">SYNTHETIC</span></h3>
+        <div class="quotes">
+          <p class="bubble">"I call the agency at 9, they say 'sir, oil is there'. At 4 the boy comes with half. Who do I blame?"<small>Kirana owner · Koramangala</small></p>
+          <p class="bubble">"My Tally shows stock to the carton. My salesman still writes the order in a notebook."<small>Distributor · Mysore Road</small></p>
+          <p class="bubble">"If a shop asks me for Maggi and I am out, I don't even know he asked."<small>Distributor</small></p>
+          <p class="bubble">"I don't want a fourth app, I want one answer."<small>Kirana owner · HSR Layout</small></p>
+        </div>
+      </div>
+    </div>
+    <ul class="insights">
+      <li class="reveal">Stock knowledge lives in the distributor's DMS or Tally, out of the retailer's reach.</li>
+      <li class="reveal">The pain is uncertainty, not price. A stock-out loses the sale and the customer.</li>
+      <li class="reveal">App fatigue is real: retailers want one answer, not one more app.</li>
+      <li class="reveal">Distributors act on demand they can see (the Shikhar lesson).</li>
+      <li class="reveal">Freshness is trust: no "synced N min ago" stamp, no belief.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="personas" style="background:#efeee8;border-block:2px solid var(--ink)">
+  <div class="wrap">
+    <span class="kicker mono reveal">04 · Personas</span>
+    <h2 class="wipe">Three people, one shelf.</h2>
+    <p class="sub reveal">Tap a card to open the full persona.</p>
+    <div class="personas">
+      <button class="persona c-turmeric reveal tilt" data-dialog="p1" type="button"><span class="avatar" aria-hidden="true">🧔🏽</span><span class="role">Primary · Kirana owner</span><h3>Ramesh Shetty, 52</h3><span>Shetty General Stores, Koramangala. 650 SKUs, 6 distributors, WhatsApp power user.</span><span class="more">Open persona</span></button>
+      <button class="persona c-mint reveal tilt" data-dialog="p2" type="button"><span class="avatar" aria-hidden="true">👨🏻‍💼</span><span class="role">Secondary · Distributor (payer)</span><h3>Farhan Pasha, 41</h3><span>Cauvery Traders. 3 brands, 900 outlets, 7 salesmen, Tally + brand DMS.</span><span class="more">Open persona</span></button>
+      <button class="persona c-pink reveal tilt" data-dialog="p3" type="button"><span class="avatar" aria-hidden="true">🛵</span><span class="role">User · Salesman</span><h3>Manjunath, 29</h3><span>45 shops a day on a two-wheeler, paid partly on order value.</span><span class="more">Open persona</span></button>
+    </div>
+  </div>
+</section>
+
+<dialog id="p1" aria-labelledby="p1t"><div class="dlg-head c-turmeric"><span class="avatar" aria-hidden="true">🧔🏽</span><div><span class="mono">Primary persona</span><h3 id="p1t">Ramesh Shetty, kirana owner</h3></div><button class="x" type="button" aria-label="Close persona">✕</button></div>
+<div class="dlg-body"><p>52, from Udupi, runs Shetty General Stores in Koramangala. His son helps with phone orders in the evening.</p><strong>Goals</strong><ul><li>Never say "stock illa" to a regular customer</li><li>Keep cash free for the festival season</li></ul><strong>Pains</strong><ul><li>Short deliveries, with nobody to blame</li><li>Three brand apps + WhatsApp + a notebook</li></ul><strong>Tech</strong><ul><li>Android, UPI daily, prefers Kannada voice notes</li></ul><p class="bubble">"Just tell me who has it and when it will come." <small>SYNTHETIC quote</small></p></div></dialog>
+<dialog id="p2" aria-labelledby="p2t"><div class="dlg-head c-mint"><span class="avatar" aria-hidden="true">👨🏻‍💼</span><div><span class="mono">Secondary persona · paying customer</span><h3 id="p2t">Farhan Pasha, distributor</h3></div><button class="x" type="button" aria-label="Close persona">✕</button></div>
+<div class="dlg-body"><p>41, owns Cauvery Traders on Mysore Road. Stock is exact in Tally; orders still arrive by notebook and phone.</p><strong>Goals</strong><ul><li>Fewer failed lines and returns</li><li>Know what shops want before the beat</li></ul><strong>Pains</strong><ul><li>Shops order what he's out of, then blame him</li><li>Demand on non-beat days is invisible</li></ul><p class="bubble">"Show me the orders I'm losing and I'll stock for them." <small>SYNTHETIC quote</small></p></div></dialog>
+<dialog id="p3" aria-labelledby="p3t"><div class="dlg-head c-pink"><span class="avatar" aria-hidden="true">🛵</span><div><span class="mono">User · influencer</span><h3 id="p3t">Manjunath, distributor salesman</h3></div><button class="x" type="button" aria-label="Close persona">✕</button></div>
+<div class="dlg-body"><p>29, covers 45 shops a day. Paid partly on order value, so he must not feel replaced by the app.</p><strong>Goals</strong><ul><li>Hit targets without wasted visits</li><li>Stop arguments about short supply</li></ul><strong>Design response</strong><ul><li>App orders land in his beat list, credited to him (US-7)</li></ul></div></dialog>
+
+<section id="jtbd">
+  <div class="wrap">
+    <span class="kicker mono reveal">05 · Jobs to be done</span>
+    <h2 class="wipe">When… I want to… so I can…</h2>
+    <div class="jobs">
+      <article class="job c-lime reveal tilt"><span class="w">When</span><p>a customer asks for something I'm out of</p><span class="w">I want to</span><p>see which distributor has it now and when it can reach me</p><span class="w">So I can</span><p>promise "tomorrow" and keep the customer</p></article>
+      <article class="job reveal tilt"><span class="w">When</span><p>I'm placing my weekly order</p><span class="w">I want to</span><p>know before I order which lines will be short</p><span class="w">So I can</span><p>split the order and avoid an empty shelf</p></article>
+      <article class="job c-turmeric reveal tilt"><span class="w">When</span><p>an item is out everywhere</p><span class="w">I want to</span><p>be told the moment it's back</p><span class="w">So I can</span><p>stop calling four agencies every morning</p></article>
+      <article class="job c-mint reveal tilt"><span class="w">When</span><p>my stock changes in Tally (distributor)</p><span class="w">I want to</span><p>have my shops see it without calling anyone</p><span class="w">So I can</span><p>win orders I currently lose</p></article>
+    </div>
+    <div class="forces">
+      <div class="force c-coral reveal"><strong>Push:</strong> lost sales, short deliveries</div>
+      <div class="force c-lime reveal"><strong>Pull:</strong> one answer, a promised slot</div>
+      <div class="force c-lilac reveal"><strong>Anxiety:</strong> "Is the number right?"</div>
+      <div class="force c-turmeric reveal"><strong>Habit:</strong> calling the trusted salesman</div>
+    </div>
+  </div>
+</section>
+
+<section id="prioritise" style="background:#efeee8;border-block:2px solid var(--ink)">
+  <div class="wrap">
+    <span class="kicker mono reveal">06 · Prioritisation</span>
+    <h2 class="wipe">RICE it, then MoSCoW it.</h2>
+    <p class="sub reveal">Reach = stores affected per quarter, Impact 0.25-3, Effort in person-months. Drag a confidence slider to see the ranking re-sort live. The back-in-stock alert scores highest, but it depends on sync and search, so the MVP build order is F2 → F1 → F4 → F3.</p>
+    <div class="toggle" role="tablist" aria-label="Prioritisation view">
+      <span class="ind" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" aria-controls="prio-panel" id="tab-rice" data-view="rice">RICE table</button>
+      <button role="tab" aria-selected="false" aria-controls="prio-panel" id="tab-moscow" data-view="moscow">MoSCoW board</button>
+    </div>
+    <div id="prio-panel" class="vt-panel" role="tabpanel" aria-labelledby="tab-rice"></div>
+  </div>
+</section>
+
+<section id="metrics">
+  <div class="wrap">
+    <span class="kicker mono reveal">07 · Success metrics</span>
+    <h2 class="wipe">North Star: <span class="serif">confirmed-fill</span> lines.</h2>
+    <p class="sub reveal">Weekly Confirmed-Fill Lines (WCFL) are order lines where the shop checked live stock first and the line was delivered in full and on time. The number grows only if retailers adopt it, the data is true and distributors deliver. Charts below run my SQL on a <strong>SYNTHETIC</strong> 12-week, 400-store pilot (200 treatment vs 200 control), cross-checked on SQLite and DuckDB.</p>
+    <div class="ns">
+      <div class="panel reveal">
+        <h3>WCFL per week <span class="synthetic">SYNTHETIC</span></h3>
+        <svg class="chart" id="ns-chart" viewBox="0 0 640 300" role="img" aria-label="North Star line chart: weekly confirmed-fill lines rise from 0 in weeks 1 to 4 to about 2,200 in week 12 (synthetic data)"></svg>
+      </div>
+      <div class="kpis">
+        <div class="kpi c-lime reveal"><span class="ic" aria-hidden="true">📦</span><div><div class="v"><span id="k-wcfl">2,219</span></div><div class="l">WCFL in week 12</div></div></div>
+        <div class="kpi c-mint reveal"><span class="ic" aria-hidden="true">🏪</span><div><div class="v"><span id="k-active">158</span>/200</div><div class="l">weekly active stores, week 12</div></div></div>
+        <div class="kpi c-turmeric reveal"><span class="ic" aria-hidden="true">✅</span><div><div class="v"><span id="k-otif">89.0</span>%</div><div class="l">OTIF on checked lines (vs 71.4% blind)</div></div></div>
+        <div class="kpi c-coral reveal"><span class="ic" aria-hidden="true">📉</span><div><div class="v">−27%</div><div class="l">shelf-out rate vs control (diff-in-diff)</div></div></div>
+      </div>
+    </div>
+    <div class="mgrid">
+      <div class="panel reveal" id="did-panel">
+        <h3>Shelf-out rate, diff-in-diff</h3>
+        <div class="did" id="did"></div>
+        <div class="did-labels"><div>Control</div><div>Treatment</div></div>
+        <div class="legend"><span><i style="background:#e4e1ea"></i>Weeks 1-4</span><span><i style="background:var(--lime)"></i>Weeks 9-12</span></div>
+      </div>
+      <div class="panel reveal">
+        <h3>Guardrail: shown-stock accuracy</h3>
+        <div class="gauge-row" id="gauges"></div>
+        <p style="font-size:14px;margin:10px 0 0">Target ≥ 95%. Manual-sheet distributors get a "low confidence" badge and must move to Tally export before scale-up.</p>
+      </div>
+      <div class="panel reveal" id="funnel-panel">
+        <h3>Activation → retention</h3>
+        <div class="funnel" id="funnel"></div>
+      </div>
+    </div>
+    <div class="sql-tabs reveal">
+      <div class="tabs" role="tablist" aria-label="Metric SQL"></div>
+      <pre id="sql-code" tabindex="0" aria-label="SQL query"></pre>
+    </div>
+  </div>
+</section>
+
+<section id="roadmap" style="background:#efeee8;border-block:2px solid var(--ink)">
+  <div class="wrap road">
+    <div class="road-sticky">
+      <span class="kicker mono reveal">08 · Roadmap</span>
+      <h2 class="wipe">Now, next, later.</h2>
+      <p class="sub reveal" style="margin-bottom:18px">Discovery in January 2027, a 12-week MVP pilot in South Bengaluru, then scale only if the pilot clears its bar. Six two-week Jira sprints for the MVP.</p>
+      <div class="sprints">
+        <span class="chip c-lime">S1 connector + data model</span><span class="chip c-mint">S2 search API</span><span class="chip c-turmeric">S3 search UI (Kannada / EN)</span><span class="chip c-pink">S4 order + slot</span><span class="chip c-lilac">S5 WhatsApp alerts</span><span class="chip c-sky">S6 pilot launch</span>
+      </div>
+    </div>
+    <div>
+      <article class="phase c-turmeric reveal tilt"><span class="when">Phase 0 · Jan 2027 · 4 weeks</span><h3>Discovery</h3><ul><li>20 store visits, 6 distributor interviews</li><li>Tally/DMS connector spike</li><li>Consent + data-sharing template</li></ul><p class="exit"><strong>Exit:</strong> 3 distributors signed; 15-min sync proven.</p></article>
+      <article class="phase c-lime reveal tilt"><span class="when">Phase 1 · Feb-Apr 2027 · 12 weeks</span><h3>MVP pilot</h3><ul><li>F1 search, F2 sync, F3 alerts, F4 order with slot</li><li>Koramangala + HSR, 200 vs 200 stores, A/B</li></ul><p class="exit"><strong>Exit:</strong> shelf-out −20% relative, accuracy ≥ 95%, retention ≥ 70%.</p></article>
+      <article class="phase c-mint reveal tilt"><span class="when">Phase 2 · May-Jul 2027</span><h3>Scale</h3><ul><li>Scheme visibility, alternate supplier, missed-demand dashboard, Kannada/Hindi voice</li><li>10 localities, 15 distributors, pricing test</li></ul><p class="exit"><strong>Exit:</strong> 2,000 weekly active stores; 10 paying distributors.</p></article>
+      <article class="phase c-lilac reveal tilt"><span class="when">Phase 3 · Aug-Dec 2027</span><h3>Later</h3><ul><li>Missed-call stock check, ONDC DigiDukaan interop</li><li>Brand secondary-sales view; Mysuru decision</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="prototype" class="proto-sec">
+  <div class="wrap proto-grid">
+    <div>
+      <span class="kicker mono reveal">09 · Clickable prototype</span>
+      <h2 class="wipe">Tap through the MVP.</h2>
+      <p class="sub reveal" style="margin-bottom:10px">A working, clickable prototype of the Must-have flow, built in plain JS. Every distributor and number in it is fictional.</p>
+      <ol class="steps reveal">
+        <li>Search "sunflower oil" or tap a chip: see stock at every distributor, with freshness.</li>
+        <li>Pick a distributor, set the quantity. Go above the stock to see the partial-fill warning.</li>
+        <li>Place the order and follow the promised slot in Orders.</li>
+        <li>Search "noodles" (out everywhere) and switch on the WhatsApp back-in-stock alert.</li>
+        <li>Flip the pill to <strong>Distributor</strong> to see missed demand and sync health.</li>
+      </ol>
+      <a class="btn magnetic" href="/prototype/">Open full-screen prototype →</a>
+    </div>
+    <div class="phone reveal" id="proto" data-proto></div>
+  </div>
+</section>
+
+<section id="graveyard">
+  <div class="wrap">
+    <span class="kicker mono reveal">10 · Lessons from the graveyard</span>
+    <h2 class="wipe">Don't be the next post-mortem.</h2>
+    <p class="sub reveal">Two failed Indian startups from <a href="https://www.loot-drop.io/" rel="noopener">Loot Drop</a> shaped what StockSeen will <em>not</em> do.</p>
+    <div class="grave">
+      <article class="tomb reveal tilt"><span class="rip">R.I.P. 2015-2022 · ~$60M burned</span><h3>ShopX</h3><p>Bypassed distributors and carried logistics and credit on 8-12% gross margins, with field acquisition at $50-80 per kirana. <strong>StockSeen:</strong> never bypass distributors, never hold inventory or credit. Pure software, paid by distributors who gain demand.</p><a class="src mono" href="https://www.loot-drop.io/startup/2204-shopx" rel="noopener">Loot Drop: ShopX</a></article>
+      <article class="tomb reveal tilt"><span class="rip">R.I.P. 2020-2024</span><h3>Dukaan</h3><p>Horizontal store builder with 5M+ merchants who wouldn't pay; the market "needed vertical solutions". <strong>StockSeen:</strong> one narrow job (know before you order), free for retailers, monetised on the side that profits.</p><a class="src mono" href="https://www.loot-drop.io/startup/2425-dukaan" rel="noopener">Loot Drop: Dukaan</a></article>
+    </div>
+  </div>
+</section>
+
+<section id="sources" style="padding-top:40px">
+  <div class="wrap">
+    <span class="kicker mono reveal">11 · Sources</span>
+    <h2 class="wipe">Cited, not invented.</h2>
+    <ol class="sources">
+      <li><a href="https://razorpay.com/m/fix-my-itch/" rel="noopener">Razorpay, Fix My Itch</a>: problem source</li>
+      <li><a href="https://www.loot-drop.io/startup/2204-shopx" rel="noopener">Loot Drop, ShopX case study</a></li>
+      <li><a href="https://www.loot-drop.io/startup/2425-dukaan" rel="noopener">Loot Drop, Dukaan case study</a></li>
+      <li><a href="https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/" rel="noopener">Redseer, Why India's mass grocery still leans on kirana stores (Jan 2026)</a></li>
+      <li><a href="https://ondc.org/pages/digidukaan.html" rel="noopener">ONDC, DigiDukaan</a></li>
+      <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330634&amp;lang=1&amp;reg=3" rel="noopener">PIB, General Trade roundtable on DigiDukaan (30 Oct 2026)</a></li>
+      <li><a href="https://www.hul.co.in/files/e016ebed-2e71-4620-bc36-94173b462890/how-hul-scaled-the-shikhar-app-in-2022.pdf" rel="noopener">HUL / ETBrandEquity, How HUL scaled Shikhar</a></li>
+      <li><a href="https://insider.kirana.club/p/retailers-verdict-on-servicing" rel="noopener">Kirana Club Insider, Retailers' verdict on brands (2024)</a></li>
+      <li><a href="https://doi.org/10.55041/ijcope.v2i5.878" rel="noopener">IJCOPE, Product availability and purchase frequency, Chennai (2026)</a></li>
+      <li><a href="https://doi.org/10.55041/ijcope.v2i11.079" rel="noopener">IJCOPE, B2B trade marketing in semi-urban FMCG, Nipani (2026)</a></li>
+      <li><a href="https://shelflifepro.in/blog/secondary-sales-tracking-retailer-stock-visibility/" rel="noopener">ShelfLifePro blog, Secondary sales tracking (2025)</a></li>
+      <li><a href="https://www.ihlservices.com/product/fixing-inventory-distortion-whos-winning-whos-failing-whats-working/" rel="noopener">IHL Group, Fixing Inventory Distortion (2025)</a></li>
+      <li><a href="https://www.business-standard.com/industry/news/fmcg-majors-reconnect-kiranas-quick-commerce-itc-tata-dabur-125062300303_1.html" rel="noopener">Business Standard, FMCG majors reconnect with kiranas (2025)</a></li>
+      <li><a href="https://redseer.com/articles/the-role-of-digital-b2b-in-streamlining-indias-retail-supply-chain/" rel="noopener">Redseer, Digital B2B in India's retail supply chain (2024)</a></li>
+      <li><a href="https://kpmg.com/in/en/insights/2025/03/india-cx-report-2025/fmcg.html" rel="noopener">KPMG, India CX Report 2025: FMCG</a></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Built by <a href="https://payaswini-portfolio-seven.vercel.app/">Payaswini N</a> · Product Manager case study · Dec 2026</span>
+    <span><a href="/prd/">PRD</a> · <a href="/prototype/">Prototype</a> · <a href="https://github.com/payaswini126/kirana-supplier-stock-visibility-prd" rel="noopener">Source on GitHub</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js" defer></script>
+<script src="/assets/js/prototype.js" defer></script>
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

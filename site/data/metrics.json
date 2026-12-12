@@ -1,0 +1,351 @@
+{
+ "01_north_star_weekly": [
+  {
+   "week": 1,
+   "confirmed_fill_lines": 0,
+   "weekly_active_stores": 0,
+   "all_lines": 3955
+  },
+  {
+   "week": 2,
+   "confirmed_fill_lines": 0,
+   "weekly_active_stores": 0,
+   "all_lines": 3958
+  },
+  {
+   "week": 3,
+   "confirmed_fill_lines": 0,
+   "weekly_active_stores": 0,
+   "all_lines": 4066
+  },
+  {
+   "week": 4,
+   "confirmed_fill_lines": 0,
+   "weekly_active_stores": 0,
+   "all_lines": 4134
+  },
+  {
+   "week": 5,
+   "confirmed_fill_lines": 723,
+   "weekly_active_stores": 115,
+   "all_lines": 4078
+  },
+  {
+   "week": 6,
+   "confirmed_fill_lines": 1233,
+   "weekly_active_stores": 176,
+   "all_lines": 3976
+  },
+  {
+   "week": 7,
+   "confirmed_fill_lines": 1657,
+   "weekly_active_stores": 198,
+   "all_lines": 3949
+  },
+  {
+   "week": 8,
+   "confirmed_fill_lines": 1771,
+   "weekly_active_stores": 187,
+   "all_lines": 3923
+  },
+  {
+   "week": 9,
+   "confirmed_fill_lines": 2085,
+   "weekly_active_stores": 179,
+   "all_lines": 3942
+  },
+  {
+   "week": 10,
+   "confirmed_fill_lines": 2273,
+   "weekly_active_stores": 172,
+   "all_lines": 4053
+  },
+  {
+   "week": 11,
+   "confirmed_fill_lines": 2255,
+   "weekly_active_stores": 166,
+   "all_lines": 3980
+  },
+  {
+   "week": 12,
+   "confirmed_fill_lines": 2219,
+   "weekly_active_stores": 158,
+   "all_lines": 4052
+  }
+ ],
+ "02_input_metrics": [
+  {
+   "cohort": "control",
+   "week": 1,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.3
+  },
+  {
+   "cohort": "control",
+   "week": 2,
+   "check_rate_pct": 0.0,
+   "otif_pct": 72.3
+  },
+  {
+   "cohort": "control",
+   "week": 3,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.9
+  },
+  {
+   "cohort": "control",
+   "week": 4,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.0
+  },
+  {
+   "cohort": "control",
+   "week": 5,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.5
+  },
+  {
+   "cohort": "control",
+   "week": 6,
+   "check_rate_pct": 0.0,
+   "otif_pct": 72.1
+  },
+  {
+   "cohort": "control",
+   "week": 7,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.6
+  },
+  {
+   "cohort": "control",
+   "week": 8,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.5
+  },
+  {
+   "cohort": "control",
+   "week": 9,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.3
+  },
+  {
+   "cohort": "control",
+   "week": 10,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.5
+  },
+  {
+   "cohort": "control",
+   "week": 11,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.7
+  },
+  {
+   "cohort": "control",
+   "week": 12,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.3
+  },
+  {
+   "cohort": "treatment",
+   "week": 1,
+   "check_rate_pct": 0.0,
+   "otif_pct": 72.4
+  },
+  {
+   "cohort": "treatment",
+   "week": 2,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.5
+  },
+  {
+   "cohort": "treatment",
+   "week": 3,
+   "check_rate_pct": 0.0,
+   "otif_pct": 70.3
+  },
+  {
+   "cohort": "treatment",
+   "week": 4,
+   "check_rate_pct": 0.0,
+   "otif_pct": 71.7
+  },
+  {
+   "cohort": "treatment",
+   "week": 5,
+   "check_rate_pct": 20.2,
+   "otif_pct": 75.5
+  },
+  {
+   "cohort": "treatment",
+   "week": 6,
+   "check_rate_pct": 35.3,
+   "otif_pct": 77.1
+  },
+  {
+   "cohort": "treatment",
+   "week": 7,
+   "check_rate_pct": 46.7,
+   "otif_pct": 79.3
+  },
+  {
+   "cohort": "treatment",
+   "week": 8,
+   "check_rate_pct": 50.6,
+   "otif_pct": 80.2
+  },
+  {
+   "cohort": "treatment",
+   "week": 9,
+   "check_rate_pct": 59.3,
+   "otif_pct": 81.9
+  },
+  {
+   "cohort": "treatment",
+   "week": 10,
+   "check_rate_pct": 62.7,
+   "otif_pct": 83.0
+  },
+  {
+   "cohort": "treatment",
+   "week": 11,
+   "check_rate_pct": 63.6,
+   "otif_pct": 82.3
+  },
+  {
+   "cohort": "treatment",
+   "week": 12,
+   "check_rate_pct": 61.8,
+   "otif_pct": 82.5
+  }
+ ],
+ "03_shelf_out_diff_in_diff": [
+  {
+   "cohort": "control",
+   "period": "baseline",
+   "shelf_out_pct": 8.5,
+   "lost_sales_inr_per_store_week": 2588.0
+  },
+  {
+   "cohort": "control",
+   "period": "steady_state",
+   "shelf_out_pct": 8.47,
+   "lost_sales_inr_per_store_week": 2592.0
+  },
+  {
+   "cohort": "treatment",
+   "period": "baseline",
+   "shelf_out_pct": 8.54,
+   "lost_sales_inr_per_store_week": 2715.0
+  },
+  {
+   "cohort": "treatment",
+   "period": "steady_state",
+   "shelf_out_pct": 6.23,
+   "lost_sales_inr_per_store_week": 1965.0
+  }
+ ],
+ "04_stock_accuracy_by_sync": [
+  {
+   "sync_mode": "DMS connector",
+   "checks": 8000,
+   "accuracy_pct": 98.6,
+   "avg_sync_lag_min": 10.0,
+   "fresh_within_30min_pct": 98.1
+  },
+  {
+   "sync_mode": "Tally export",
+   "checks": 5351,
+   "accuracy_pct": 93.2,
+   "avg_sync_lag_min": 53.0,
+   "fresh_within_30min_pct": 32.2
+  },
+  {
+   "sync_mode": "Manual sheet",
+   "checks": 2621,
+   "accuracy_pct": 86.2,
+   "avg_sync_lag_min": 179.0,
+   "fresh_within_30min_pct": 4.3
+  }
+ ],
+ "05_activation_retention_funnel": [
+  {
+   "stage": "Onboarded",
+   "stores": 200
+  },
+  {
+   "stage": "Made a first stock check",
+   "stores": 200
+  },
+  {
+   "stage": "Habit: checks in 3+ weeks",
+   "stores": 194
+  },
+  {
+   "stage": "Still active in week 12",
+   "stores": 158
+  }
+ ],
+ "06_otif_checked_vs_unchecked": [
+  {
+   "line_type": "Checked live stock",
+   "lines": 15972,
+   "otif_pct": 89.0,
+   "short_supplied_pct": 4.5
+  },
+  {
+   "line_type": "Ordered blind",
+   "lines": 15981,
+   "otif_pct": 71.4,
+   "short_supplied_pct": 15.3
+  }
+ ],
+ "07_survey_pain_ranking_synthetic": [
+  {
+   "top_pain": "Don't know if distributor has stock",
+   "respondents": 39,
+   "share_pct": 32.5
+  },
+  {
+   "top_pain": "Too many brand apps",
+   "respondents": 26,
+   "share_pct": 21.7
+  },
+  {
+   "top_pain": "Short-supplied orders",
+   "respondents": 21,
+   "share_pct": 17.5
+  },
+  {
+   "top_pain": "Salesman visits only weekly",
+   "respondents": 18,
+   "share_pct": 15.0
+  },
+  {
+   "top_pain": "Scheme/offer visibility",
+   "respondents": 8,
+   "share_pct": 6.7
+  },
+  {
+   "top_pain": "Credit/payment terms",
+   "respondents": 8,
+   "share_pct": 6.7
+  }
+ ],
+ "_sql": {
+  "01_north_star_weekly": "-- North Star: Weekly Confirmed-Fill Lines (WCFL), SYNTHETIC pilot data\n-- An order line counts when the retailer checked live distributor stock before ordering\n-- AND the line was delivered in full AND on time. Shown per week for the treatment cohort.\nSELECT ol.week,\n       SUM(CASE WHEN ol.checked_before_order = 1 AND ol.delivered_in_full = 1 AND ol.on_time = 1\n                THEN 1 ELSE 0 END)                                   AS confirmed_fill_lines,\n       COUNT(DISTINCT CASE WHEN ol.checked_before_order = 1 THEN ol.store_id END) AS weekly_active_stores,\n       COUNT(*)                                                       AS all_lines\nFROM order_lines ol\nJOIN stores s ON s.store_id = ol.store_id\nWHERE s.cohort = 'treatment'\nGROUP BY ol.week\nORDER BY ol.week;\n",
+  "02_input_metrics": "-- Input metrics per cohort and week: check-before-order rate and OTIF (in full + on time)\nSELECT s.cohort,\n       ol.week,\n       ROUND(100.0 * AVG(ol.checked_before_order), 1)                       AS check_rate_pct,\n       ROUND(100.0 * AVG(CASE WHEN ol.delivered_in_full = 1 AND ol.on_time = 1\n                              THEN 1.0 ELSE 0.0 END), 1)                    AS otif_pct\nFROM order_lines ol\nJOIN stores s ON s.store_id = ol.store_id\nGROUP BY s.cohort, ol.week\nORDER BY s.cohort, ol.week;\n",
+  "03_shelf_out_diff_in_diff": "-- Primary outcome: shelf-out rate (shelf-out SKU-days / tracked SKU-days)\n-- Baseline weeks 1-4 vs steady-state weeks 9-12, treatment vs control (difference-in-differences)\nWITH rates AS (\n  SELECT s.cohort,\n         CASE WHEN so.week <= 4 THEN 'baseline' WHEN so.week >= 9 THEN 'steady_state' END AS period,\n         100.0 * SUM(so.shelf_out_days) / SUM(so.sku_weeks_tracked * 7)                   AS shelf_out_pct,\n         SUM(so.est_lost_sales_inr) / COUNT(DISTINCT so.store_id) / 4.0                   AS lost_sales_per_store_week\n  FROM shelf_outs so\n  JOIN stores s ON s.store_id = so.store_id\n  WHERE so.week <= 4 OR so.week >= 9\n  GROUP BY s.cohort, CASE WHEN so.week <= 4 THEN 'baseline' WHEN so.week >= 9 THEN 'steady_state' END\n)\nSELECT cohort, period, ROUND(shelf_out_pct, 2) AS shelf_out_pct,\n       ROUND(lost_sales_per_store_week, 0)     AS lost_sales_inr_per_store_week\nFROM rates\nORDER BY cohort, period;\n",
+  "04_stock_accuracy_by_sync": "-- Guardrail: is the stock we SHOW true? Accuracy and freshness by distributor sync mode\nSELECT d.sync_mode,\n       COUNT(*)                                                                   AS checks,\n       ROUND(100.0 * AVG(CASE WHEN sc.shown_status = sc.actual_status THEN 1.0 ELSE 0.0 END), 1) AS accuracy_pct,\n       ROUND(AVG(sc.sync_lag_min), 0)                                             AS avg_sync_lag_min,\n       ROUND(100.0 * AVG(CASE WHEN sc.sync_lag_min <= 30 THEN 1.0 ELSE 0.0 END), 1) AS fresh_within_30min_pct\nFROM stock_checks sc\nJOIN distributors d ON d.dist_id = sc.dist_id\nGROUP BY d.sync_mode\nORDER BY accuracy_pct DESC;\n",
+  "05_activation_retention_funnel": "-- Activation funnel for treatment stores: onboarded -> first check -> habit (3+ active weeks) -> active in week 12\nWITH active_weeks AS (\n  SELECT store_id, COUNT(DISTINCT week) AS weeks_with_check, MAX(week) AS last_check_week\n  FROM order_lines\n  WHERE checked_before_order = 1\n  GROUP BY store_id\n)\nSELECT 'Onboarded' AS stage, COUNT(*) AS stores FROM stores WHERE cohort = 'treatment'\nUNION ALL\nSELECT 'Made a first stock check', COUNT(*) FROM active_weeks\nUNION ALL\nSELECT 'Habit: checks in 3+ weeks', COUNT(*) FROM active_weeks WHERE weeks_with_check >= 3\nUNION ALL\nSELECT 'Still active in week 12', COUNT(*) FROM active_weeks WHERE last_check_week = 12;\n",
+  "06_otif_checked_vs_unchecked": "-- Does checking first help? OTIF and short-supply for checked vs unchecked lines (treatment, weeks 5-12)\nSELECT CASE WHEN ol.checked_before_order = 1 THEN 'Checked live stock' ELSE 'Ordered blind' END AS line_type,\n       COUNT(*)                                                                                AS lines,\n       ROUND(100.0 * AVG(CASE WHEN ol.delivered_in_full = 1 AND ol.on_time = 1 THEN 1.0 ELSE 0.0 END), 1) AS otif_pct,\n       ROUND(100.0 * AVG(CASE WHEN ol.delivered_in_full = 0 THEN 1.0 ELSE 0.0 END), 1)          AS short_supplied_pct\nFROM order_lines ol\nJOIN stores s ON s.store_id = ol.store_id\nWHERE s.cohort = 'treatment' AND ol.week >= 5\nGROUP BY CASE WHEN ol.checked_before_order = 1 THEN 'Checked live stock' ELSE 'Ordered blind' END\nORDER BY line_type;\n",
+  "07_survey_pain_ranking_synthetic": "-- SYNTHETIC survey (n=120): top procurement pain named by retailers\nSELECT top_pain, COUNT(*) AS respondents,\n       ROUND(100.0 * COUNT(*) / (SELECT COUNT(*) FROM survey_synthetic), 1) AS share_pct\nFROM survey_synthetic\nGROUP BY top_pain\nORDER BY respondents DESC;\n"
+ },
+ "_meta": {
+  "data": "SYNTHETIC pilot, 400 fictional Bengaluru kirana stores, 12 weeks, seed 1212",
+  "engines": [
+   "SQLite",
+   "DuckDB"
+  ]
+ }
+}

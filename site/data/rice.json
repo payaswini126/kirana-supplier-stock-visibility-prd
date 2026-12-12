@@ -1,0 +1,112 @@
+[
+ {
+  "id": "F3",
+  "feature": "Back-in-stock alert on WhatsApp",
+  "reach_stores_per_qtr": "1500",
+  "impact": "2",
+  "confidence": "0.8",
+  "effort_person_months": "1",
+  "moscow": "Must",
+  "phase": "MVP",
+  "rice": 2400
+ },
+ {
+  "id": "F1",
+  "feature": "Live stock search across my distributors (traffic light + freshness stamp)",
+  "reach_stores_per_qtr": "2000",
+  "impact": "3",
+  "confidence": "0.8",
+  "effort_person_months": "3",
+  "moscow": "Must",
+  "phase": "MVP",
+  "rice": 1600
+ },
+ {
+  "id": "F4",
+  "feature": "Order with promised ETA + partial-fill warning",
+  "reach_stores_per_qtr": "1800",
+  "impact": "2",
+  "confidence": "0.7",
+  "effort_person_months": "2",
+  "moscow": "Must",
+  "phase": "MVP",
+  "rice": 1260
+ },
+ {
+  "id": "F2",
+  "feature": "Distributor stock sync: DMS connector + Tally export every 15 min",
+  "reach_stores_per_qtr": "2000",
+  "impact": "3",
+  "confidence": "0.7",
+  "effort_person_months": "4",
+  "moscow": "Must",
+  "phase": "MVP",
+  "rice": 1050
+ },
+ {
+  "id": "F5",
+  "feature": "Scheme and offer visibility per SKU",
+  "reach_stores_per_qtr": "1500",
+  "impact": "0.5",
+  "confidence": "0.7",
+  "effort_person_months": "1",
+  "moscow": "Should",
+  "phase": "Scale",
+  "rice": 525
+ },
+ {
+  "id": "F6",
+  "feature": "Alternate supplier / substitute SKU suggestion",
+  "reach_stores_per_qtr": "1200",
+  "impact": "1",
+  "confidence": "0.6",
+  "effort_person_months": "2",
+  "moscow": "Should",
+  "phase": "Scale",
+  "rice": 360
+ },
+ {
+  "id": "F7",
+  "feature": "Distributor missed-demand dashboard",
+  "reach_stores_per_qtr": "2000",
+  "impact": "1",
+  "confidence": "0.5",
+  "effort_person_months": "3",
+  "moscow": "Should",
+  "phase": "Scale",
+  "rice": 333
+ },
+ {
+  "id": "F8",
+  "feature": "Kannada and Hindi voice search",
+  "reach_stores_per_qtr": "900",
+  "impact": "1",
+  "confidence": "0.5",
+  "effort_person_months": "2",
+  "moscow": "Could",
+  "phase": "Scale",
+  "rice": 225
+ },
+ {
+  "id": "F9",
+  "feature": "Missed-call / SMS stock check for feature phones",
+  "reach_stores_per_qtr": "400",
+  "impact": "1",
+  "confidence": "0.5",
+  "effort_person_months": "1.5",
+  "moscow": "Could",
+  "phase": "Later",
+  "rice": 133
+ },
+ {
+  "id": "F10",
+  "feature": "Credit line at checkout",
+  "reach_stores_per_qtr": "600",
+  "impact": "2",
+  "confidence": "0.3",
+  "effort_person_months": "5",
+  "moscow": "Won't (this year)",
+  "phase": "Later",
+  "rice": 72
+ }
+]
