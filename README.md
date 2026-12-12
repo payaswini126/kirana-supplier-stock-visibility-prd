@@ -1,0 +1,112 @@
+# StockSeen: live distributor stock for kirana shops (PRD + clickable prototype)
+
+> **Product Manager case study by Payaswini N.** The full product requirements document, user research, personas, JTBD, RICE/MoSCoW prioritisation, North Star metric with SQL, roadmap and a working clickable prototype, packaged as a static showcase site.
+
+![StockSeen showcase hero](docs/screenshots/hero.png)
+
+## Live demo
+**https://kirana-supplier-stock-visibility-prd.vercel.app** (live once imported on Vercel)
+
+| Page | What's there |
+|---|---|
+| `/` | Showcase: problem, real evidence, research, personas, JTBD, interactive RICE, metric dashboards, roadmap, embedded prototype |
+| `/prd/` | The full PRD, rendered from [`docs/PRD.md`](docs/PRD.md) |
+| `/prototype/` | Full-screen clickable prototype (retailer + distributor views) |
+
+## The problem
+Razorpay's **Fix My Itch** list asks: *"Why can't shops see real-time supplier stock levels?"* ([source](https://razorpay.com/m/fix-my-itch/)).
+
+A kirana owner buys from 3-8 distributors and orders through "sales rep visits, phone calls, WhatsApp, separate brand apps and handwritten notes" ([ONDC](https://ondc.org/pages/digidukaan.html)). Distributors already keep their stock in Tally or DMS software, but the retailer can't see it before he orders. He finds out a line is short when the delivery arrives, and the customer has already gone.
+
+## Why it matters (real, cited)
+- Kiranas hold **~91% of India's grocery retail** (CY2025) ([Redseer, Jan 2026](https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/)); there are **1.4 crore** of them, with ₹19 lakh crore of FMCG GMV ([ONDC](https://ondc.org/pages/digidukaan.html)).
+- **30.2% of kirana shoppers face frequent stock-outs** vs 11.8% in modern trade and 4.3% online ([IJCOPE 2026](https://doi.org/10.55041/ijcope.v2i5.878)).
+- In a survey of 9,000+ retailers, stock-outs came up as "a major pain point… leading to lost sales" ([Kirana Club](https://insider.kirana.club/p/retailers-verdict-on-servicing)).
+- The government's 30 Oct 2026 roundtable on ONDC DigiDukaan reported 73-78% repeat ordering, and 40% of retailers said they held less inventory once they had availability visibility ([PIB](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330634&lang=1&reg=3)).
+- Out-of-stocks cost retailers **$1.2 trillion** a year worldwide ([IHL Group 2025](https://www.ihlservices.com/product/fixing-inventory-distortion-whos-winning-whos-failing-whats-working/)).
+
+## Approach
+1. **Discover:** desk research on 12 public sources and 2 [Loot Drop](https://www.loot-drop.io/) post-mortems ([ShopX](https://www.loot-drop.io/startup/2204-shopx), [Dukaan](https://www.loot-drop.io/startup/2425-dukaan)), which set the "never bypass distributors, never hold inventory or credit" principle.
+2. **Define:** 3 personas (kirana owner, distributor, salesman), 5 JTBD statements, forces of progress, a problem statement.
+3. **Prioritise:** RICE for 10 features (`docs/rice.csv` → `analysis/rice.py`), then a MoSCoW cut. The MVP is F1 live search, F2 15-min distributor sync, F3 WhatsApp back-in-stock alerts and F4 order with a promised slot.
+4. **Measure:** North Star = **Weekly Confirmed-Fill Lines** (order lines placed after a live stock check and delivered in full and on time), with input metrics, guardrails and a store-level A/B design. 7 SQL queries run on **both SQLite and DuckDB** and are cross-checked by `analysis/run_sql.py`.
+5. **Plan:** a 4-phase roadmap (discovery → 12-week pilot → scale → later), 6 two-week sprints and a Jira-importable backlog (`docs/jira-backlog.csv`).
+6. **Prototype:** a clickable phone prototype in plain JS (search → pick distributor → partial-fill warning → order → track; out-of-stock → WhatsApp alert; distributor view with missed demand).
+
+## Results (from the SYNTHETIC pilot, to show the measurement design)
+| Metric | Result |
+|---|---|
+| North Star (WCFL) | 0 → **2,219 / week** by week 12 |
+| Weekly active stores | **158 / 200** in week 12 |
+| OTIF: checked vs ordered blind | **89.0% vs 71.4%** |
+| Shelf-out rate, diff-in-diff vs control | **8.54% → 6.23%** (control flat), **≈ −27% relative** |
+| Shown-stock accuracy | DMS 98.6% · Tally 93.2% · manual sheet 86.2% → manual sheets get a "low confidence" badge |
+
+![North Star and metric dashboards](docs/screenshots/metrics.png)
+
+## Screenshots
+| | |
+|---|---|
+| ![Interactive RICE table](docs/screenshots/prioritise.png) | ![SYNTHETIC survey and interviews](docs/screenshots/research.png) |
+| ![Prototype: partial-fill warning](docs/screenshots/proto-order.png) | ![Prototype: distributor view](docs/screenshots/proto-dist.png) |
+| ![Roadmap](docs/screenshots/roadmap.png) | ![Mobile hero](docs/screenshots/mobile.png) |
+
+## Data honesty
+- **Real:** every market figure on the site and in the PRD, each linked to its public source.
+- **SYNTHETIC:** the interviews, the n=120 survey and the 400-store, 12-week pilot are fictional, generated by `analysis/generate_data.py` (seed 1212). They are clearly labelled wherever they appear. All shop and distributor names in the prototype are fictional.
+
+## Tech stack
+- **Product:** PRD, user research, personas, JTBD, RICE, MoSCoW, North Star metric tree, A/B design, roadmap, Jira backlog
+- **Data:** Python, Pandas, NumPy, SQL on SQLite + DuckDB (cross-engine check), JSON export
+- **Site:** plain HTML/CSS/JS (no build step), Lenis smooth scroll and Motion from CDN, Canvas 2D hero, SVG charts, View Transitions API, `<dialog>`
+- **Deploy:** Vercel static (`vercel.json` → `site/`), full SEO (meta, OG/Twitter, JSON-LD, robots.txt, sitemap.xml)
+
+## How to run
+```bash
+# 1. regenerate the SYNTHETIC pilot, metrics and RICE JSON
+python3 -m venv .venv && .venv/bin/pip install -r analysis/requirements.txt markdown
+.venv/bin/python analysis/generate_data.py   # -> analysis/stockseen.db (git-ignored)
+.venv/bin/python analysis/run_sql.py         # runs analysis/sql/*.sql on SQLite + DuckDB -> site/data/metrics.json
+python3 analysis/rice.py                     # docs/rice.csv -> site/data/rice.json
+.venv/bin/python analysis/build_prd_page.py  # docs/PRD.md -> site/prd/index.html
+
+# 2. view the site
+cd site && python3 -m http.server 8080       # open http://localhost:8080
+```
+
+**Vercel import:** Framework Preset *Other*, Root Directory `./`, no overrides, no environment variables. `vercel.json` serves `site/` with no build or install step, and `.vercelignore` keeps the Python files out.
+
+## Repository layout
+```
+docs/PRD.md               full PRD            docs/rice.csv          RICE inputs
+docs/jira-backlog.csv     Jira import         docs/screenshots/      real headless-Chrome screenshots
+analysis/generate_data.py SYNTHETIC pilot     analysis/sql/*.sql     North Star, inputs, guardrails
+analysis/run_sql.py       SQLite+DuckDB check analysis/build_prd_page.py  PRD -> HTML
+site/                     static showcase, /prd/, /prototype/, data JSON, SEO files
+```
+
+## Sources
+1. Razorpay, [Fix My Itch](https://razorpay.com/m/fix-my-itch/): problem source
+2. Loot Drop, [ShopX](https://www.loot-drop.io/startup/2204-shopx) and [Dukaan](https://www.loot-drop.io/startup/2425-dukaan) failure case studies
+3. Redseer, [Why India's mass grocery still leans on kirana stores](https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/) (Jan 2026)
+4. ONDC, [DigiDukaan](https://ondc.org/pages/digidukaan.html)
+5. PIB, [General Trade roundtable on DigiDukaan](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330634&lang=1&reg=3) (30 Oct 2026)
+6. HUL / ETBrandEquity, [How HUL scaled the Shikhar app](https://www.hul.co.in/files/e016ebed-2e71-4620-bc36-94173b462890/how-hul-scaled-the-shikhar-app-in-2022.pdf)
+7. Kirana Club Insider, [Retailers' verdict on brands](https://insider.kirana.club/p/retailers-verdict-on-servicing) (2024)
+8. IJCOPE, [Product availability and purchase frequency, Chennai](https://doi.org/10.55041/ijcope.v2i5.878) (2026)
+9. IJCOPE, [B2B trade marketing in semi-urban FMCG networks, Nipani](https://doi.org/10.55041/ijcope.v2i11.079) (2026)
+10. ShelfLifePro blog, [Secondary sales tracking](https://shelflifepro.in/blog/secondary-sales-tracking-retailer-stock-visibility/) (2025, vendor blog, directional)
+11. IHL Group, [Fixing Inventory Distortion](https://www.ihlservices.com/product/fixing-inventory-distortion-whos-winning-whos-failing-whats-working/) (2025)
+12. Business Standard, [FMCG majors reconnect with kiranas](https://www.business-standard.com/industry/news/fmcg-majors-reconnect-kiranas-quick-commerce-itc-tata-dabur-125062300303_1.html) (2025)
+13. Redseer, [Digital B2B in India's retail supply chain](https://redseer.com/articles/the-role-of-digital-b2b-in-streamlining-indias-retail-supply-chain/) (2024)
+14. KPMG, [India CX Report 2025: FMCG](https://kpmg.com/in/en/insights/2025/03/india-cx-report-2025/fmcg.html)
+
+## Credits
+- **Smooth scroll:** [Lenis](https://lenis.dev/) (MIT), loaded from CDN.
+- **Animation:** [Motion](https://motion.dev/) (MIT), loaded from CDN. The per-word blur-in headline and in-view reveals recreate the [Motion Primitives](https://motion-primitives.com/) *Text Effect* and *In View* patterns (MIT) with Motion's `animate()`.
+- **Components:** the magnetic buttons, marquee strip and sliding segmented pill toggle follow [21st.dev](https://21st.dev/) community component patterns. They were rewritten from scratch in plain JS/CSS and restyled to this palette; no component code was copied.
+- **Problem idea:** Razorpay's Fix My Itch list. **Failure lessons:** Loot Drop.
+- Fonts: Space Grotesk, Instrument Serif and JetBrains Mono (Google Fonts, OFL).
+
+## License
+Code: MIT (see `LICENSE`). Cited third-party facts belong to their publishers.
