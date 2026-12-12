@@ -1,0 +1,6 @@
+/analysis
+/docs
+/.venv
+/requirements.txt
+*.py
+*.db
