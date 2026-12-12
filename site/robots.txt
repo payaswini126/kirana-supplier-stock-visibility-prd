@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kirana-supplier-stock-visibility-prd.vercel.app/sitemap.xml

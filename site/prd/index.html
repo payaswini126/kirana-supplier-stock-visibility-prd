@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!-- seo:start -->
+<title>StockSeen PRD: Supplier Stock Visibility for Kiranas</title>
+<meta name="description" content="Full product requirements document: evidence, user research, personas, JTBD, RICE and MoSCoW, North Star SQL, roadmap and risks. By Payaswini N." />
+<link rel="canonical" href="https://kirana-supplier-stock-visibility-prd.vercel.app/prd/" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="author" content="Payaswini N" />
+<meta name="theme-color" content="#F6F5F1" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="StockSeen" />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:title" content="StockSeen PRD: Supplier Stock Visibility for Kiranas" />
+<meta property="og:description" content="Full product requirements document: evidence, user research, personas, JTBD, RICE and MoSCoW, North Star SQL, roadmap and risks. By Payaswini N." />
+<meta property="og:url" content="https://kirana-supplier-stock-visibility-prd.vercel.app/prd/" />
+<meta property="og:image" content="https://kirana-supplier-stock-visibility-prd.vercel.app/og-image.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="StockSeen PRD by Payaswini N" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="StockSeen PRD: Supplier Stock Visibility for Kiranas" />
+<meta name="twitter:description" content="Full product requirements document: evidence, user research, personas, JTBD, RICE and MoSCoW, North Star SQL, roadmap and risks. By Payaswini N." />
+<meta name="twitter:image" content="https://kirana-supplier-stock-visibility-prd.vercel.app/og-image.png" />
+<meta name="twitter:image:alt" content="StockSeen PRD by Payaswini N" />
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://kirana-supplier-stock-visibility-prd.vercel.app/#website","name":"StockSeen","url":"https://kirana-supplier-stock-visibility-prd.vercel.app/","inLanguage":"en","author":{"@type":"Person","name":"Payaswini N","url":"https://payaswini-portfolio-seven.vercel.app/","sameAs":["https://github.com/payaswini126"]}},
+ {"@type":"CreativeWork","name":"StockSeen PRD: Supplier Stock Visibility for Kiranas","url":"https://kirana-supplier-stock-visibility-prd.vercel.app/prd/","genre":"Product Manager case study","description":"Full product requirements document: evidence, user research, personas, JTBD, RICE and MoSCoW, North Star SQL, roadmap and risks. By Payaswini N.","keywords":"PRD, product manager, kirana, stock visibility, RICE, North Star metric","inLanguage":"en","dateCreated":"2026-12-12","author":{"@type":"Person","name":"Payaswini N","url":"https://payaswini-portfolio-seven.vercel.app/","sameAs":["https://github.com/payaswini126"]}}]}</script>
+<!-- seo:end -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav small" aria-label="Main">
+  <a class="brand" href="/" aria-label="StockSeen home"><span class="brand-dot" aria-hidden="true"></span>StockSeen</a>
+  <ul class="nav-links"><li><a href="/#research">Research</a></li><li><a href="/#prioritise">Prioritise</a></li><li><a href="/#metrics">Metrics</a></li><li><a href="/prototype/">Prototype</a></li></ul>
+  <a class="nav-cta" href="/prototype/">Try prototype</a>
+</nav>
+<main id="main" class="doc">
+<span class="tag">PRD · v1.0 · 12 Dec 2026</span>
+<h1 id="stockseen-prd-live-distributor-stock-for-kirana-shops">StockSeen PRD: live distributor stock for kirana shops</h1>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Author</strong></td>
+<td>Payaswini N (Product Manager case study)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Draft v1.0, ready for discovery review</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>12 December 2026 (IST)</td>
+</tr>
+<tr>
+<td><strong>Problem source</strong></td>
+<td>Razorpay <em>Fix My Itch</em>: "Why can't shops see real-time supplier stock levels?" (<a href="https://razorpay.com/m/fix-my-itch/" rel="noopener">razorpay.com/m/fix-my-itch</a>)</td>
+</tr>
+<tr>
+<td><strong>Failure lessons</strong></td>
+<td>Loot Drop case studies of ShopX and Dukaan (<a href="https://www.loot-drop.io/" rel="noopener">loot-drop.io</a>)</td>
+</tr>
+<tr>
+<td><strong>Data honesty</strong></td>
+<td>Market facts are real and cited. Interviews, the survey and the 12-week pilot numbers are <strong>SYNTHETIC</strong> (fictional, generated by <code>analysis/generate_data.py</code>) and only show how the metrics would be measured.</td>
+</tr>
+</tbody>
+</table>
+<nav class="toc" aria-label="Contents"><strong>Contents</strong><ul><li><a href="#1-tldr">1. TL;DR</a></li><li><a href="#2-problem">2. Problem</a></li><li><a href="#3-user-research">3. User research</a></li><li><a href="#4-personas">4. Personas</a></li><li><a href="#5-jobs-to-be-done">5. Jobs to be done</a></li><li><a href="#6-solution">6. Solution</a></li><li><a href="#7-prioritisation">7. Prioritisation</a></li><li><a href="#8-requirements">8. Requirements</a></li><li><a href="#9-success-metrics">9. Success metrics</a></li><li><a href="#10-roadmap">10. Roadmap</a></li><li><a href="#11-business-model-hypothesis">11. Business model (hypothesis)</a></li><li><a href="#12-risks-and-mitigations">12. Risks and mitigations</a></li><li><a href="#13-open-questions">13. Open questions</a></li><li><a href="#appendix-files">Appendix: files</a></li></ul></nav>
+<h2 id="1-tldr">1. TL;DR</h2>
+<p>A kirana owner buys from 3-8 distributors and has no way to see what they have in stock right now. He orders by phone, WhatsApp, a weekly salesman visit or one of several brand apps, finds out a line is out only when the delivery arrives short, and loses the sale while his shelf stays empty.</p>
+<p><strong>StockSeen</strong> is a thin visibility layer that sits <strong>on top of</strong> existing distributors (no inventory, no credit, no new warehouse). It shows one search across all of a shop's distributors with a traffic-light stock status, a "synced N min ago" freshness stamp and a promised delivery slot. It also sends a WhatsApp alert when an out-of-stock item is back.</p>
+<ul>
+<li><strong>North Star:</strong> Weekly Confirmed-Fill Lines (WCFL): order lines placed after a live stock check that were delivered <strong>in full and on time</strong>.</li>
+<li><strong>MVP bet:</strong> live search + 15-minute distributor sync + back-in-stock alerts + order with a promised slot, piloted with 200 stores in South Bengaluru.</li>
+<li><strong>Win condition for the 12-week pilot:</strong> shelf-out rate for treatment stores down ≥ 20% relative to control (difference-in-differences). Shown stock must be ≥ 95% accurate.</li>
+</ul>
+<h2 id="2-problem">2. Problem</h2>
+<h3 id="21-problem-statement">2.1 Problem statement</h3>
+<blockquote>
+<p>Kirana owners cannot see their suppliers' real-time stock, so they order blind. Orders arrive short, shelves go empty, and customers walk to a competitor or a quick-commerce app.</p>
+</blockquote>
+<h3 id="22-why-now-real-public-evidence">2.2 Why now (real public evidence)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Evidence</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E1</td>
+<td>Kirana stores hold <strong>~91% of India's grocery retail</strong> in CY2025 and are expected to still hold ~86% by CY2030.</td>
+<td>Redseer, Jan 2026 (<a href="https://redseer.com/reports/why-indias-mass-grocery-still-leans-on-kirana-stores/" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E2</td>
+<td><strong>1.4 crore kirana stores</strong>, <strong>₹19 lakh crore</strong> FMCG GMV through general trade (76-80% of FMCG). "A typical retailer orders through sales rep visits, phone calls, WhatsApp, separate brand apps and handwritten notes."</td>
+<td>ONDC DigiDukaan (<a href="https://ondc.org/pages/digidukaan.html" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E3</td>
+<td>Government roundtable (30 Oct 2026): DigiDukaan gives retailers "greater visibility into pricing, trade schemes and product availability". It has 21,000+ retailers, <strong>73-78% monthly repeat ordering</strong> in Hyderabad, and <strong>40% of surveyed retailers reported lower inventory holdings</strong>. ONDC's CEO: retailers "still run on pen, paper and memory".</td>
+<td>PIB, 30 Oct 2026 (<a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2330634&amp;lang=1&amp;reg=3" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E4</td>
+<td>HUL's Shikhar app reached ~1.1M stores; 60% order monthly vs a 25-30% industry repeat norm. "Instead of the salesperson's ability to talk about stock availability or not, the app can tell all of that." Fulfilment of app orders initially lagged traditional orders by <strong>1,000-1,500 basis points</strong> until distributors were incentivised.</td>
+<td>ETBrandEquity via HUL, Feb 2023 (<a href="https://www.hul.co.in/files/e016ebed-2e71-4620-bc36-94173b462890/how-hul-scaled-the-shikhar-app-in-2022.pdf" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E5</td>
+<td>Survey of <strong>9,000+ retailers</strong> on Kirana Club: "Out-of-stock issues are a major pain point for retailers, leading to lost sales and frustrated customers who might switch to competitors."</td>
+<td>Kirana Club Insider, May 2024 (<a href="https://insider.kirana.club/p/retailers-verdict-on-servicing" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E6</td>
+<td>Chennai consumer study (2025-26, n=120): <strong>30.2% of kirana shoppers face frequent stock-outs</strong> vs 11.8% in modern trade and 4.3% on e-/quick-commerce; stock-out frequency is the strongest negative predictor of purchase frequency (r = −0.712).</td>
+<td>IJCOPE, May 2026 (<a href="https://doi.org/10.55041/ijcope.v2i5.878" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E7</td>
+<td>Nestlé distributor study, Nipani (Karnataka), 50 outlets: "Stock availability across SKUs" scored <strong>3.8/5</strong>, among the lowest of six service attributes; KitKat had 3 stock-out days a month.</td>
+<td>IJCOPE, Nov 2026 (<a href="https://doi.org/10.55041/ijcope.v2i11.079" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E8</td>
+<td>Retailer-level (secondary) stock data in Indian FMCG arrives <strong>7-21 days late and is 40-60% accurate</strong>, while primary data is 95-99% accurate. <em>Vendor blog: directional only.</em></td>
+<td>ShelfLifePro, Nov 2025 (<a href="https://shelflifepro.in/blog/secondary-sales-tracking-retailer-stock-visibility/" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E9</td>
+<td>Out-of-stocks cost retailers <strong>$1.2 trillion</strong> a year worldwide; empty shelves alone <strong>$690.9B</strong> (2025 edition).</td>
+<td>IHL Group (<a href="https://www.ihlservices.com/product/fixing-inventory-distortion-whos-winning-whos-failing-whats-working/" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E10</td>
+<td>FMCG majors (ITC, Nestlé, Tata Consumer, Dabur, Parle…) are re-engaging kiranas; the distributors' federation (AICPDF, 450,000+ members) is pushing back on channel conflict with quick commerce.</td>
+<td>Business Standard, Jun 2025 (<a href="https://www.business-standard.com/industry/news/fmcg-majors-reconnect-kiranas-quick-commerce-itc-tata-dabur-125062300303_1.html" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E11</td>
+<td>Key kirana pain points: "unpredictable lead times, high procurement costs, frequent stockouts, and limited data insights".</td>
+<td>Redseer, Sep 2024 (<a href="https://redseer.com/articles/the-role-of-digital-b2b-in-streamlining-indias-retail-supply-chain/" rel="noopener">link</a>)</td>
+</tr>
+<tr>
+<td>E12</td>
+<td>FMCG distributors need digital tools for "inventory management, order tracking, and analytics".</td>
+<td>KPMG India CX Report 2025 (<a href="https://kpmg.com/in/en/insights/2025/03/india-cx-report-2025/fmcg.html" rel="noopener">link</a>)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>So what:</strong> distributors already have digital billing and stock (E3: "billing, printing, order placement are largely online"), but that stock never reaches the retailer's phone before he orders. The data exists. Nobody has made it visible to the retailer, across distributors, at the moment he decides.</p>
+<h3 id="23-lessons-from-the-startup-graveyard-loot-drop">2.3 Lessons from the startup graveyard (Loot Drop)</h3>
+<table>
+<thead>
+<tr>
+<th>Startup</th>
+<th>What happened</th>
+<th>What StockSeen does differently</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ShopX</strong> (2015-2022, ~$60M burned)</td>
+<td>B2B marketplace that bypassed distributors and carried logistics + credit on 8-12% gross margins; field CAC of $50-80 per kirana; shut down. (<a href="https://www.loot-drop.io/startup/2204-shopx" rel="noopener">Loot Drop</a>)</td>
+<td><strong>Never bypass the distributor, never hold inventory or credit.</strong> StockSeen is software on the existing network. Distributors pay a small SaaS fee because the product brings them demand they would otherwise miss.</td>
+</tr>
+<tr>
+<td><strong>Dukaan</strong> (2020-2024)</td>
+<td>Horizontal no-code store builder; 5M+ merchants but low-GMV users would not pay $10-20/month; "needed vertical solutions with deep operational support". (<a href="https://www.loot-drop.io/startup/2425-dukaan" rel="noopener">Loot Drop</a>)</td>
+<td><strong>Vertical and narrow:</strong> one job (know before you order). Free for retailers. Revenue comes from distributors and brands, who gain sales from it.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-user-research">3. User research</h2>
+<h3 id="31-method">3.1 Method</h3>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Desk research</td>
+<td>12 public sources above (E1-E12) + 2 Loot Drop post-mortems</td>
+<td><strong>Real</strong></td>
+</tr>
+<tr>
+<td>Contextual interviews</td>
+<td>6 kirana owners, 2 distributors, 1 salesman in Koramangala/HSR (fictional composites)</td>
+<td><strong>SYNTHETIC</strong></td>
+</tr>
+<tr>
+<td>Intercept survey</td>
+<td>n = 120 retailers, 10 Bengaluru localities</td>
+<td><strong>SYNTHETIC</strong> (<code>survey_synthetic</code> table)</td>
+</tr>
+<tr>
+<td>Pilot data</td>
+<td>400 stores, 12 weeks, treatment vs control</td>
+<td><strong>SYNTHETIC</strong> (<code>analysis/stockseen.db</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3 id="32-synthetic-survey-top-procurement-pain-n-120">3.2 SYNTHETIC survey: top procurement pain (n = 120)</h3>
+<table>
+<thead>
+<tr>
+<th>Top pain</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Don't know if distributor has stock</td>
+<td>32.5%</td>
+</tr>
+<tr>
+<td>Too many brand apps</td>
+<td>21.7%</td>
+</tr>
+<tr>
+<td>Short-supplied orders</td>
+<td>17.5%</td>
+</tr>
+<tr>
+<td>Salesman visits only weekly</td>
+<td>15.0%</td>
+</tr>
+<tr>
+<td>Scheme/offer visibility</td>
+<td>6.7%</td>
+</tr>
+<tr>
+<td>Credit/payment terms</td>
+<td>6.7%</td>
+</tr>
+</tbody>
+</table>
+<p>(<code>analysis/sql/07_survey_pain_ranking_synthetic.sql</code>)</p>
+<h3 id="33-synthetic-interview-snippets-fictional-illustrative">3.3 SYNTHETIC interview snippets (fictional, illustrative)</h3>
+<ul>
+<li><em>"I call Lakshmi Agencies at 9, they say 'sir, oil is there'. At 4 the boy comes with half. Who do I blame?"</em> (kirana owner, Koramangala 6th Block)</li>
+<li><em>"My Tally shows stock to the carton. My salesman still writes the order in a notebook."</em> (distributor, Mysore Road)</li>
+<li><em>"If a shop asks me for Maggi and I am out, I don't even know he asked. That order goes to Udaan or the next agency."</em> (distributor)</li>
+<li><em>"My son orders on three apps. I don't want a fourth app, I want one answer."</em> (kirana owner, HSR Layout)</li>
+</ul>
+<h3 id="34-insights">3.4 Insights</h3>
+<ol>
+<li><strong>Stock knowledge lives in the distributor's DMS/Tally, but the retailer can't reach it.</strong> (E3, E8, synthetic interviews)</li>
+<li><strong>The pain is uncertainty, not price.</strong> A stock-out costs a shop the sale <em>and</em> the customer (E5, E6).</li>
+<li><strong>App fatigue is real.</strong> Retailers want <em>one</em> answer across distributors, not another brand app (E2 "retailer app fatigue").</li>
+<li><strong>Distributors will act on demand they can see.</strong> Shikhar's servicing gap closed once distributors had incentives and route tools (E4).</li>
+<li><strong>Freshness is trust.</strong> A stock number without a "synced N min ago" stamp is no better than the salesman's guess.</li>
+</ol>
+<h2 id="4-personas">4. Personas</h2>
+<h3 id="ramesh-shetty-kirana-owner-primary">Ramesh Shetty, kirana owner (primary)</h3>
+<ul>
+<li>52, runs <em>Shetty General Stores</em>, Koramangala; from Udupi; ~650 SKUs; buys from 6 distributors; son helps with phone orders in the evening.</li>
+<li><strong>Goals:</strong> never say "stock illa" to a regular customer; keep cash free for the festival season.</li>
+<li><strong>Pains:</strong> short deliveries; doesn't know who has stock; three brand apps + WhatsApp + notebook.</li>
+<li><strong>Tech:</strong> Android, WhatsApp power user, UPI daily, prefers Kannada voice notes.</li>
+<li><strong>Quote (SYNTHETIC):</strong> "Just tell me who has it and when it will come."</li>
+</ul>
+<h3 id="farhan-pasha-distributor-owner-secondary-paying-customer">Farhan Pasha, distributor owner (secondary, paying customer)</h3>
+<ul>
+<li>41, <em>Cauvery Traders</em>, 3 FMCG brands, ~900 outlets, 7 salesmen, Tally + a brand DMS.</li>
+<li><strong>Goals:</strong> fewer failed lines and returns; know which shops want what before the beat.</li>
+<li><strong>Pains:</strong> retailers order items he's out of, then blame him; demand from non-beat days is invisible.</li>
+<li><strong>Quote (SYNTHETIC):</strong> "Show me the orders I'm losing and I'll stock for them."</li>
+</ul>
+<h3 id="manjunath-distributor-salesman-user-influencer">Manjunath, distributor salesman (user, influencer)</h3>
+<ul>
+<li>29, covers 45 shops a day on a two-wheeler; paid partly on order value.</li>
+<li><strong>Goals:</strong> hit targets without wasted visits; stop arguments about short supply.</li>
+<li><strong>Pains:</strong> writes orders by hand and re-keys them; can't promise stock with confidence.</li>
+</ul>
+<p><strong>Stakeholders:</strong> brand area sales managers (want secondary-sales visibility), ONDC/DigiDukaan (possible interop partner), Payaswini's engineering squad (2 FE, 2 BE, 1 data, 1 designer).</p>
+<h2 id="5-jobs-to-be-done">5. Jobs to be done</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>When…</th>
+<th>I want to…</th>
+<th>So I can…</th>
+<th>Persona</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>J1</td>
+<td>a customer asks for something I'm out of</td>
+<td>see which of my distributors has it right now and when it can reach me</td>
+<td>promise the customer "tomorrow" and keep them</td>
+<td>Ramesh</td>
+</tr>
+<tr>
+<td>J2</td>
+<td>I'm placing my weekly order</td>
+<td>know before I order which lines will be short</td>
+<td>split the order across distributors and avoid an empty shelf</td>
+<td>Ramesh</td>
+</tr>
+<tr>
+<td>J3</td>
+<td>an item I need is out everywhere</td>
+<td>be told the moment it's back</td>
+<td>stop calling four agencies every morning</td>
+<td>Ramesh</td>
+</tr>
+<tr>
+<td>J4</td>
+<td>my stock changes in Tally</td>
+<td>have shops see it without me calling anyone</td>
+<td>get the orders I currently lose to other agencies</td>
+<td>Farhan</td>
+</tr>
+<tr>
+<td>J5</td>
+<td>I plan tomorrow's beat</td>
+<td>see which shops searched for what</td>
+<td>load the van with what will actually sell</td>
+<td>Farhan, Manjunath</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Forces of progress:</strong> <em>Push:</em> lost sales, short deliveries, morning phone calls. <em>Pull:</em> one answer across all distributors, a promised slot. <em>Anxiety:</em> "Will the number be wrong?", "Do I have to learn another app?" <em>Habit:</em> calling the salesman he trusts. <strong>Design response:</strong> freshness stamps, WhatsApp-first alerts, the salesman stays in the loop.</p>
+<h2 id="6-solution">6. Solution</h2>
+<h3 id="61-concept">6.1 Concept</h3>
+<p>One search box across all of my distributors → traffic-light status per distributor (<strong>In stock / Low / Out</strong>) + "synced 6 min ago" + delivery slot → order in two taps, or tap "Notify me on WhatsApp".</p>
+<h3 id="62-scope-mvp-must-haves">6.2 Scope (MVP, Must haves)</h3>
+<ul>
+<li><strong>F1 Live stock search</strong> across the shop's linked distributors, with freshness stamps. Data older than 60 min is greyed out and marked "may be outdated".</li>
+<li><strong>F2 Distributor sync:</strong> DMS connector (API pull every 15 min) or Tally export (scheduled XML/CSV upload). Manual sheets are allowed but flagged "low confidence".</li>
+<li><strong>F3 Back-in-stock alert</strong> on WhatsApp (opt-in, template message, one tap to order).</li>
+<li><strong>F4 Order with promised slot:</strong> shows the next beat or express slot; warns if the quantity is more than the visible stock ("only 3 cases left: order 3, ask Cauvery for the rest?").</li>
+</ul>
+<h3 id="63-out-of-scope-and-why">6.3 Out of scope (and why)</h3>
+<ul>
+<li>Holding inventory, logistics or credit (the ShopX lesson).</li>
+<li>Replacing distributors or brand apps. StockSeen is interoperable and later reads/writes ONDC DigiDukaan catalogues.</li>
+<li>Consumer-facing features.</li>
+</ul>
+<h2 id="7-prioritisation">7. Prioritisation</h2>
+<h3 id="71-rice-reach-stores-affected-per-quarter-impact-025-3-effort-person-months">7.1 RICE (Reach = stores affected per quarter; Impact 0.25-3; Effort = person-months)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Feature</th>
+<th>Reach</th>
+<th>Impact</th>
+<th>Conf.</th>
+<th>Effort</th>
+<th><strong>RICE</strong></th>
+<th>MoSCoW</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F3</td>
+<td>Back-in-stock WhatsApp alert</td>
+<td>1,500</td>
+<td>2</td>
+<td>80%</td>
+<td>1</td>
+<td><strong>2,400</strong></td>
+<td>Must</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>Live stock search + freshness</td>
+<td>2,000</td>
+<td>3</td>
+<td>80%</td>
+<td>3</td>
+<td><strong>1,600</strong></td>
+<td>Must</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>Order with promised slot + partial-fill warning</td>
+<td>1,800</td>
+<td>2</td>
+<td>70%</td>
+<td>2</td>
+<td><strong>1,260</strong></td>
+<td>Must</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>DMS connector + Tally sync (15 min)</td>
+<td>2,000</td>
+<td>3</td>
+<td>70%</td>
+<td>4</td>
+<td><strong>1,050</strong></td>
+<td>Must</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>Scheme/offer visibility</td>
+<td>1,500</td>
+<td>0.5</td>
+<td>70%</td>
+<td>1</td>
+<td>525</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>F6</td>
+<td>Alternate supplier / substitute</td>
+<td>1,200</td>
+<td>1</td>
+<td>60%</td>
+<td>2</td>
+<td>360</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>F7</td>
+<td>Distributor missed-demand dashboard</td>
+<td>2,000</td>
+<td>1</td>
+<td>50%</td>
+<td>3</td>
+<td>333</td>
+<td>Should</td>
+</tr>
+<tr>
+<td>F8</td>
+<td>Kannada/Hindi voice search</td>
+<td>900</td>
+<td>1</td>
+<td>50%</td>
+<td>2</td>
+<td>225</td>
+<td>Could</td>
+</tr>
+<tr>
+<td>F9</td>
+<td>Missed-call / SMS stock check</td>
+<td>400</td>
+<td>1</td>
+<td>50%</td>
+<td>1.5</td>
+<td>133</td>
+<td>Could</td>
+</tr>
+<tr>
+<td>F10</td>
+<td>Credit line at checkout</td>
+<td>600</td>
+<td>2</td>
+<td>30%</td>
+<td>5</td>
+<td>72</td>
+<td>Won't (this year)</td>
+</tr>
+</tbody>
+</table>
+<p>(<code>docs/rice.csv</code> → <code>analysis/rice.py</code>). <strong>Sequencing note:</strong> F3 scores highest but needs F2 (sync) and F1 (search) to exist, so the build order is F2 → F1 → F4 → F3 inside the MVP.</p>
+<h3 id="72-moscow-summary">7.2 MoSCoW summary</h3>
+<ul>
+<li><strong>Must:</strong> F1, F2, F3, F4 + consent and data-sharing agreement with distributors.</li>
+<li><strong>Should:</strong> F5, F6, F7.</li>
+<li><strong>Could:</strong> F8, F9.</li>
+<li><strong>Won't (this year):</strong> F10 credit, own logistics, consumer app.</li>
+</ul>
+<h2 id="8-requirements">8. Requirements</h2>
+<h3 id="81-user-stories-jira-ready-see-docsjira-backlogcsv">8.1 User stories (Jira-ready, see <code>docs/jira-backlog.csv</code>)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Story</th>
+<th>Acceptance criteria (Gherkin, short)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-1</td>
+<td>As Ramesh I want to search an SKU and see stock at each of my distributors</td>
+<td>Given I have ≥ 2 linked distributors, when I search "sunflower oil 1L", then I see one row per distributor with status, quantity band and "synced N min ago" within 2 s</td>
+</tr>
+<tr>
+<td>US-2</td>
+<td>As Ramesh I want stale data to be obvious</td>
+<td>Given a distributor last synced &gt; 60 min ago, then its row is greyed and labelled "may be outdated"</td>
+</tr>
+<tr>
+<td>US-3</td>
+<td>As Ramesh I want an alert when an out-of-stock SKU is back</td>
+<td>Given I tapped "Notify me", when any linked distributor's status becomes In stock, then I get a WhatsApp message within 15 min with a one-tap order link</td>
+</tr>
+<tr>
+<td>US-4</td>
+<td>As Ramesh I want to know if my order will be short before I send it</td>
+<td>Given I enter a quantity above the visible stock, then I see a partial-fill warning and an option to split the rest to another distributor</td>
+</tr>
+<tr>
+<td>US-5</td>
+<td>As Farhan I want my Tally stock to reach my shops automatically</td>
+<td>Given I connect Tally export, when a scheduled export lands, then stock is updated for all my linked shops and the sync is logged</td>
+</tr>
+<tr>
+<td>US-6</td>
+<td>As Farhan I want to see missed demand</td>
+<td>Given shops searched an SKU while I showed Out, then my dashboard lists SKU, count of shops and estimated value for the last 7 days</td>
+</tr>
+<tr>
+<td>US-7</td>
+<td>As Manjunath I want orders from the app in my beat list</td>
+<td>Given a shop orders in-app, then the order appears in my beat list for its slot, tagged "App"</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-non-functional">8.2 Non-functional</h3>
+<ul>
+<li>Search p95 &lt; 2 s on 4G; works on Android 9+ with 2 GB RAM; app shell &lt; 1.5 MB.</li>
+<li>Displayed stock accuracy ≥ 95% (sampled weekly by comparing against the next delivery), sync p90 ≤ 30 min.</li>
+<li>Distributor data is shown only to shops linked to that distributor. Quantities are shown as bands (e.g. "10+ cases") unless the distributor opts in to exact counts.</li>
+<li>DPDP Act 2023 compliant consent for WhatsApp messaging and personal data; audit log for every sync.</li>
+<li>Kannada, Hindi and English UI from day one; icons and colour plus text (no colour-only status).</li>
+</ul>
+<h2 id="9-success-metrics">9. Success metrics</h2>
+<h3 id="91-north-star-weekly-confirmed-fill-lines-wcfl">9.1 North Star: Weekly Confirmed-Fill Lines (WCFL)</h3>
+<p>Order lines where the shop <strong>checked live stock before ordering</strong> and the line was <strong>delivered in full and on time</strong>. It grows only when retailers use visibility (adoption), the data is true (accuracy) and distributors deliver (fulfilment), so it captures value for all three sides.</p>
+<pre><code class="language-sql">-- analysis/sql/01_north_star_weekly.sql (runs on SQLite and DuckDB)
+SELECT ol.week,
+       SUM(CASE WHEN ol.checked_before_order = 1 AND ol.delivered_in_full = 1 AND ol.on_time = 1
+                THEN 1 ELSE 0 END)                                   AS confirmed_fill_lines,
+       COUNT(DISTINCT CASE WHEN ol.checked_before_order = 1 THEN ol.store_id END) AS weekly_active_stores
+FROM order_lines ol
+JOIN stores s ON s.store_id = ol.store_id
+WHERE s.cohort = 'treatment'
+GROUP BY ol.week
+ORDER BY ol.week;
+</code></pre>
+<h3 id="92-metric-tree">9.2 Metric tree</h3>
+<table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Metric</th>
+<th>Target (pilot)</th>
+<th>SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>North Star</td>
+<td>WCFL</td>
+<td>≥ 2,000 / week by week 12</td>
+<td><code>01_north_star_weekly.sql</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Weekly active stores (≥ 1 check)</td>
+<td>≥ 75% of onboarded</td>
+<td><code>01</code>, <code>05</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td>Check-before-order rate</td>
+<td>≥ 50% of lines</td>
+<td><code>02_input_metrics.sql</code></td>
+</tr>
+<tr>
+<td>Input</td>
+<td>OTIF on checked lines</td>
+<td>≥ 88%</td>
+<td><code>06_otif_checked_vs_unchecked.sql</code></td>
+</tr>
+<tr>
+<td>Outcome</td>
+<td>Shelf-out rate (diff-in-diff vs control)</td>
+<td>−20% relative</td>
+<td><code>03_shelf_out_diff_in_diff.sql</code></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Shown-stock accuracy</td>
+<td>≥ 95%</td>
+<td><code>04_stock_accuracy_by_sync.sql</code></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Sync fresh within 30 min</td>
+<td>≥ 90% of checks</td>
+<td><code>04</code></td>
+</tr>
+<tr>
+<td>Guardrail</td>
+<td>Week-12 retention of onboarded stores</td>
+<td>≥ 70%</td>
+<td><code>05_activation_retention_funnel.sql</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-synthetic-pilot-readout-how-the-dashboard-would-look">9.3 SYNTHETIC pilot readout (how the dashboard would look)</h3>
+<ul>
+<li>WCFL rose from 0 (weeks 1-4) to <strong>723 in week 5</strong> and <strong>2,219 in week 12</strong>; weekly active stores <strong>158 / 200</strong> in week 12.</li>
+<li>Shelf-out rate, treatment: <strong>8.54% → 6.23%</strong>; control: 8.50% → 8.47%. Difference-in-differences <strong>≈ −2.3 pp (≈ −27% relative)</strong>, clearing the −20% bar.</li>
+<li>OTIF: checked lines <strong>89.0%</strong> vs ordered-blind <strong>71.4%</strong>; short-supplied 4.5% vs 15.3%.</li>
+<li>Accuracy by sync mode: DMS connector <strong>98.6%</strong>, Tally export <strong>93.2%</strong>, manual sheet <strong>86.2%</strong>. <strong>Decision:</strong> manual-sheet distributors get a "low confidence" badge and move to Tally export before scale-up.</li>
+<li>Funnel: 200 onboarded → 200 first check → 194 habit (3+ weeks) → 158 active in week 12 (79%).</li>
+</ul>
+<p><em>All numbers above are SYNTHETIC and only show the measurement design.</em></p>
+<h3 id="94-experiment-design">9.4 Experiment design</h3>
+<p>Store-level randomised A/B: 200 treatment vs 200 control, stratified by locality and store size. Primary metric: shelf-out rate (diff-in-diff, weeks 1-4 vs 9-12). Minimum detectable effect: 15% relative, α 0.05, power 0.8. Shelf-outs are measured by a weekly 30-SKU audit by a field associate in both arms.</p>
+<h2 id="10-roadmap">10. Roadmap</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>When</th>
+<th>Scope</th>
+<th>Exit criteria</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 · Discovery</td>
+<td>Jan 2027 (4 wks)</td>
+<td>20 store visits, 6 distributor interviews, Tally/DMS connector spike, consent and data-sharing template</td>
+<td>3 distributors signed for pilot; connector spike proves 15-min sync</td>
+</tr>
+<tr>
+<td>1 · MVP pilot</td>
+<td>Feb-Apr 2027 (12 wks)</td>
+<td>F1-F4, Koramangala + HSR, 200 vs 200 stores, Kannada/English</td>
+<td>Shelf-out −20% rel., accuracy ≥ 95%, retention ≥ 70%</td>
+</tr>
+<tr>
+<td>2 · Scale</td>
+<td>May-Jul 2027</td>
+<td>F5-F8, 10 localities, 15 distributors, distributor SaaS pricing test</td>
+<td>≥ 2,000 weekly active stores; 10 paying distributors</td>
+</tr>
+<tr>
+<td>3 · Later</td>
+<td>Aug-Dec 2027</td>
+<td>F9, ONDC DigiDukaan interop, brand ASM secondary-sales view</td>
+<td>Second city (Mysuru) launch decision</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Sprint plan (MVP, 2-week sprints in Jira):</strong> S1 connector + data model · S2 search API + freshness · S3 retailer search UI (Kannada/English) · S4 order + slot + partial-fill · S5 WhatsApp alerts + consent · S6 hardening, field-audit tooling, pilot launch.</p>
+<h2 id="11-business-model-hypothesis">11. Business model (hypothesis)</h2>
+<ul>
+<li><strong>Free for retailers.</strong></li>
+<li><strong>Distributors:</strong> ₹1,500-₹3,000/month per distributor once missed-demand insights are proven (pricing test in Phase 2).</li>
+<li><strong>Brands:</strong> paid secondary-sales and availability dashboards (Phase 3).</li>
+<li>No take rate on goods, no credit risk, no inventory: gross margin stays SaaS-like (lesson from ShopX).</li>
+</ul>
+<h2 id="12-risks-and-mitigations">12. Risks and mitigations</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Likelihood</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distributors refuse to share stock (fear of competitors seeing it)</td>
+<td>High</td>
+<td>High</td>
+<td>Show stock only to linked shops; quantity bands; missed-demand report as the carrot</td>
+</tr>
+<tr>
+<td>Stale or wrong stock destroys trust</td>
+<td>Medium</td>
+<td>High</td>
+<td>Freshness stamps, 60-min greying, accuracy guardrail, low-confidence badge</td>
+</tr>
+<tr>
+<td>App fatigue: "not another app"</td>
+<td>High</td>
+<td>Medium</td>
+<td>WhatsApp-first alerts; PWA, no install; later ONDC interop</td>
+</tr>
+<tr>
+<td>Salesman sees app as a threat to commission</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>App orders credited to the beat salesman (US-7)</td>
+</tr>
+<tr>
+<td>Quick-commerce price conflict pushes kiranas out</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>Product helps kiranas compete on availability, the factor they lose most on (E6)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="13-open-questions">13. Open questions</h2>
+<ol>
+<li>Will distributors accept quantity bands, or do retailers need exact counts to trust it?</li>
+<li>Can Tally exports be automated without installing anything on the distributor's PC?</li>
+<li>What is the minimum share of a shop's distributors that must be connected for StockSeen to feel useful (hypothesis: 3 of 6)?</li>
+<li>Should StockSeen be built as a DigiDukaan buyer app from day one?</li>
+</ol>
+<h2 id="appendix-files">Appendix: files</h2>
+<ul>
+<li><code>analysis/generate_data.py</code>: SYNTHETIC pilot generator (SQLite)</li>
+<li><code>analysis/sql/*.sql</code>: 7 metric queries, cross-checked on SQLite and DuckDB by <code>analysis/run_sql.py</code></li>
+<li><code>docs/rice.csv</code>, <code>analysis/rice.py</code>: prioritisation</li>
+<li><code>docs/jira-backlog.csv</code>: epics and stories for import into Jira</li>
+<li><code>site/</code>: showcase, rendered PRD and clickable prototype</li>
+</ul>
+</main>
+<footer><div class="wrap"><span>Built by <a href="https://payaswini-portfolio-seven.vercel.app/">Payaswini N</a> · Product Manager case study · Dec 2026</span><span><a href="/">Showcase</a> · <a href="/prototype/">Prototype</a> · <a href="https://github.com/payaswini126/kirana-supplier-stock-visibility-prd" rel="noopener">Source on GitHub</a></span></div></footer>
+</body>
+</html>
